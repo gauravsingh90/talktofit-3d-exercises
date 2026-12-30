@@ -41,6 +41,12 @@ SPLIT = dict(fzR=.30, fzL=-.36, fpL=48, knL=(.05, -.3, 1), hip=(0, 0, 0))
 def split(name, m, arms, sec=3.8, base=SPLIT, top=.035, deep=.215, lean=6, times=LOWER, **kw): ex(name, m, [dict(drop=top, lean=lean * .6), dict(drop=deep, lean=lean)], sec, times, {**ON, 'fw': .066, **base, **arms}, root='high', **kw)
 split('Barbell Split Squat', M, BACK, **BB); split('Dumbbell Goblet Split Squat', M + ' co.3', GOBLET, **GOB)
 ex('Split Squat Isometric Hold', M, [dict(bend=0), dict(bend=2, drop=.208)], 4.0, HOLD, {**ON, 'fw': .066, **SPLIT, **HIPS, 'drop': .204, 'lean': 4}, root='high')
+def rack_hold(g):
+    """Two uprights to hold on to, with a bar across the top."""
+    z = (g.grip('L', 0) + g.grip('R', 0))[2] / 2; x = abs(g.grip('L', 0)[0])
+    for s in (-1, 1): g.beam([s * x, 0, z], [s * x, 1.95, z], .035, color=0xBAC1C2); g.box([s * x, .02, z + .10], [.07, .04, .80], 0x3A4048)
+    g.beam([-x, 1.93, z], [x, 1.93, z], .035, color=0xBAC1C2)
+split('Supported Split Squat', 'q g.9 h.45 ad.4', dict(h=(.27, 1.13, .47), th=(0, 1, 0), el=(.5, -1, -.4)), base={**SPLIT, 'fzR': .34, 'fzL': -.38, 'hip': (0, 0, -.05)}, deep=.185, lean=3, arm='ik', hand='w', rig='grip', gear=rack_hold)
 FR = .14
 split('Front-Foot-Elevated Split Squat', M, HANG, base={**SPLIT, 'fyR': FR}, top=.005, deep=.215, gear=lambda g: g.box([.066 * g.b.h, FR * g.S / 2, g.at('ankleR')[2] + .07], [.34, FR * g.S, .42], WOODC), **DB)
 # Bulgarian: the foot behind lies on a bench

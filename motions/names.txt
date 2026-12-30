@@ -95,6 +95,8 @@ Behind-the-Neck Press
 Belt Squat
 Bench Dips
 Bench Dragon Flag
+Bench-Supported Dumbbell Reverse Wrist Curl
+Bench-Supported Dumbbell Wrist Curl
 Bent Knee Soleus Raise
 Bicycle Crunches
 Bird Dog
@@ -228,6 +230,7 @@ Dumbbell Front Raise
 Dumbbell Front Squat
 Dumbbell Front Squat (Tempo)
 Dumbbell Goblet Alternating Curtsy Lunge
+Dumbbell Goblet Box Squat
 Dumbbell Goblet Bulgarian Split Squat
 Dumbbell Goblet Forward Lunge
 Dumbbell Goblet Reverse Lunge
@@ -322,6 +325,7 @@ Glute Kickback Machine
 Goblet Squat Prying Hold
 Good Mornings
 Half Kneeling Hip Flexor Rock
+Half-Kneeling Landmine Press
 Hammer Strength High Row
 Hammer Strength Iso-Lateral Row
 Hammer Strength Single Arm High Row
@@ -586,6 +590,7 @@ Straight-Arm Lat Pulldown
 Sumo Deadlift
 Supermans
 Supine Overhead Shoulder Flexion Test
+Supported Split Squat
 Suspension Assisted Hip Hinge
 Suspension Assisted Jump Squat
 Suspension Assisted Lateral Lunge

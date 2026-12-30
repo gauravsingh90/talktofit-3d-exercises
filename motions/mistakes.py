@@ -265,7 +265,7 @@ def shrugs(): return [M('roll', 'Shoulders roll forward', 'shoulders', 'side', a
 
 def curls(e, has):
     arm = e['spec']['modes'].get('arm', 'fk'); seated = e['spec']['modes'].get('root') in ('sit', 'fix')
-    if has('wrist-curl', 'wrist-ext', 'wrist-flex', 'pronation', 'roller'): return [half('Only half of the way', 'wrists', .45), M('lift', 'Forearms lift off the legs', 'elbows', 'side', add(1, 0, eb=24)) if not has('roller') else slouch(24), TEMPO]
+    if has('wrist-curl', 'wrist-ext', 'wrist-flex', 'pronation', 'roller'): return [half('Only half of the way', 'wrists', .45), M('lift', 'Forearm lifts off the pad' if has('bench-supported') else 'Forearms lift off the legs', 'elbows', 'side', add(1, 0, eb=24)) if not has('roller') else slouch(24), TEMPO]
     if has('kickback'): return [M('drop', 'Elbow drops', 'elbows', 'side', add(1, .2, u=(0, -1.5, 0))), M('swing', 'Body jerks up', 'back', 'side', add(1, 0, lean=-20)), half('Arm does not straighten', 'elbows', .5)]
     if has('isometric'): return [drift(start=1.), wrists(start=1.), slouch(20)]
     if has('overhead', 'single-arm-tricep-extension'): return [M('wide', 'Elbows flare out', 'elbows', 'front', add(1, .7, u=(.50, 0, 0), el=(.9, 0, 0))) if arm == 'fk' else M('wide', 'Elbows flare out', 'elbows', 'front', put(1, .8, el=(1, .2, .1))), arch(-20, .5, lean=6 if not seated else 13), half('Arms do not straighten', 'elbows', .5)]
@@ -279,7 +279,7 @@ def core(e, has, arm):
     m = e['spec']['modes']
     if has('hanging', 'toes-to-bar'): return [half('Legs lift only a little', 'hips', .45, 'side'), M('swing', 'Body swings', 'torso', 'side', add(1, -.8, lean=-17)), M('straight', 'Shoulders sink to the ears', 'shoulders', 'home', add(1, 1, sh=(0, .045, 0)))][:2]
     if has('dip-bar', 'captain', 'parallel'): return [shrug(.05, 1.), half('Legs lift only a little', 'hips', .45, 'side') if not has('hold') else slouch(26), M('swing', 'Body swings', 'torso', 'side', add(1, -.6, lean=-13)) if not has('captain') else M('swing', 'Back leaves the pad', 'back', 'side', add(1, .2, lean=15, bend=6))][:3 if not has('hold') else 2]
-    if has('side-plank', 'copenhagen'): return [M('sag', 'Hips drop', 'hips', 'front', share(-.35) if has('copenhagen') else add(1, 1, side=16, pside=-9, haL=0)), M('roll', 'Chest rolls forward', 'torso', 'home', add(1, 1, twist=26)), M('neck', 'Head drops forward', 'neck', 'home', add(1, 1, nod=30))]
+    if has('side-plank', 'copenhagen'): return [M('sag', 'Hips drop', 'hips', 'front', share(-.35) if has('copenhagen') else add(1, 1, side=-16, pside=9, haL=0)), M('roll', 'Chest rolls forward', 'torso', 'home', add(1, 1, twist=26)), M('neck', 'Head drops forward', 'neck', 'home', add(1, 1, nod=30))]
     if has('plank', 'body-saw'): return [sag(), pike(), neck(28, 1.)]
     if has('mountain-climber'): return [pike(9), neck(28, 1.), TEMPO]
     if has('bear-crawl'): return [M('pike', 'Hips are too high', 'hips', 'side', each(lambda k, x: k.update(hip=num(k['hip']) + V(0, .13, 0), lean=num(k['lean']) + 12))), neck(28, 1.)]
@@ -298,7 +298,7 @@ def straps(e, has, arm, legs):
     if has('stretch', 'rotation'): return [slouch(26), TEMPO]
     if has('burpee'): return [neck(28, 1.), TEMPO]
     if has('hamstring-curl', 'hip-press'): return [half('Hips stop too low', 'hips', .5, 'side') if has('press') else M('drop', 'Hips drop', 'hips', 'side', add(1, 0, hf=20, bend=8)), TEMPO]
-    if has('side-plank'): return [M('sag', 'Hips drop', 'hips', 'front', add(1, 1, side=16, pside=-9)), M('neck', 'Head drops forward', 'neck', 'home', add(1, 1, nod=30))]
+    if has('side-plank'): return [M('sag', 'Hips drop', 'hips', 'front', add(1, 1, side=-16, pside=9)), M('neck', 'Head drops forward', 'neck', 'home', add(1, 1, nod=30))]
     if has('plank', 'push-up', 'tuck', 'pike', 'climber', 'saw', 'rollout', 'chest-press', 'chest-fly', 'split-fly', 'clock', 'triceps', 'shoulder-press', 'shoulder-single'):
         last = half('Only half of the way', 'hips' if has('tuck', 'pike', 'climber', 'atomic') else 'elbows' if not has('fly', 'rollout', 'saw') else 'shoulders', .5) if not has('plank') else neck(28, 1.)
         return [M('sag', 'Hips sag', 'hips', 'side', add(1, 1, lean=-9, hf=-17)), last, pike(12) if has('plank', 'saw', 'push-up', 'climber') else neck(28, .6)]

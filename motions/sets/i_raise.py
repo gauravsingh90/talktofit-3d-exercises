@@ -111,6 +111,9 @@ def landmine(pick='mid', z=1.45, L=None):
 LMS = {**SPLIT, 'lean': 12, 'fzR': .16, 'fzL': -.22}
 ex('Landmine Press', 'fd ch.7 tr.7 co.4', [dict(h=(-.14, -.10, .20), el=(.6, -1, -.2)), dict(h=(-.14, .26, .52), el=(.9, -.6, .1))], 3.2, REP, {**LMS, 'fzR': 0, 'fzL': 0, 'fpL': 0, 'fw': .10, 'th': (.2, 1, .3)}, arm='ik', root='high', rig='grip', gear=landmine(), camera=(1, .22, .8))
 ex('Single-Arm Landmine Press', 'fd ch.7 tr.7 co.5', [dict(hL=(.0, -.06, .17), elL=(.35, -1, -.2)), dict(hL=(-.08, .30, .50), elL=(.8, -.7, .1))], 3.2, REP, {**LMS, **REST, 'th': (.1, .8, -.6)}, armL='ik', root='high', rig='grip', gear=landmine('L'), camera=(1, .22, .8))
+# the knee on the floor and the pressing arm are on the same side
+HKP = mirror(dict(hip=(0, .515, -.02), lean=6, fzR=.44, fzL=-.47, fpL=74, foL=0, foR=3, fwL=.062, fwR=.075, knL=(.05, -.6, 1), knR=(.12, .3, 1)))
+ex('Half-Kneeling Landmine Press', 'fd ch.7 tr.7 co.6 g.3', [dict(hR=(.0, -.06, .17), elR=(.35, -1, -.2)), dict(hR=(-.08, .30, .48), elR=(.8, -.7, .1))], 3.2, REP, {**HKP, **HIPS, 'th': (.1, .8, -.6)}, armR='ik', root='fix', rig='grip', gear=lambda g: (landmine('R', z=1.35)(g), g.mat(-.75, .20)), camera=(-1, .22, .8))
 ex('Overhead Hold with Load', 'fd sd.8 tp.7 co.6 tr.5', [dict(bend=0), dict(bend=1.5, lean=1)], 4.0, HOLD, {**SW, 'bar': (.60, -.02), 'gw': .20, 'th': (-1, 0, 0), 'el': (1, -.4, .3)}, prop='bar', arm='bar', barf='front2', rig='overhead', load=.2)
 ex('Smith Machine Single Arm Shoulder Press Seated Side On', 'fd sd.9 tr.7 co.3', [dict(hL=(.06, .10, .06), elL=(.7, -1, .3)), dict(hL=(.06, .60, .06), elL=(1, -.4, .3))], 3.2, REP, {**SEATB, 'uR': (.30, -1, .20), 'elR': (.4, 0, -1), 'ebR': 26, 'twR': 90, 'th': (0, 0, -1)}, armL='ik', root='fix', rig='overhead', gear=lambda g: (bench_seat(g), side_smith(g)), camera=(.6, .24, 1))
 def side_smith(g): smith(g, 'L')

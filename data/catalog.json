@@ -754,6 +754,48 @@
   "set": "a_squat"
  },
  {
+  "id": "dumbbell-goblet-box-squat",
+  "name": "Dumbbell Goblet Box Squat",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   },
+   {
+    "name": "Core",
+    "share": 0.35
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "knees",
+    "label": "Knees cave in",
+    "region": "knees"
+   },
+   {
+    "id": "heels",
+    "label": "Heels come off the floor",
+    "region": "feet"
+   },
+   {
+    "id": "back",
+    "label": "Back rounds",
+    "region": "back"
+   }
+  ],
+  "frames": 138,
+  "fps": 30,
+  "set": "a_squat"
+ },
+ {
   "id": "kettlebell-goblet-squat",
   "name": "Kettlebell Goblet Squat",
   "muscles": [
@@ -2272,6 +2314,48 @@
    }
   ],
   "frames": 120,
+  "fps": 30,
+  "set": "b_lunge"
+ },
+ {
+  "id": "supported-split-squat",
+  "name": "Supported Split Squat",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.45
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "knees",
+    "label": "Knees cave in",
+    "region": "knees"
+   },
+   {
+    "id": "lean",
+    "label": "Torso tips over the front leg",
+    "region": "torso"
+   },
+   {
+    "id": "half",
+    "label": "Back knee stays too high",
+    "region": "knees"
+   }
+  ],
+  "frames": 114,
   "fps": 30,
   "set": "b_lunge"
  },
@@ -13578,6 +13662,52 @@
   "set": "i_raise"
  },
  {
+  "id": "half-kneeling-landmine-press",
+  "name": "Half-Kneeling Landmine Press",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Chest",
+    "share": 0.7
+   },
+   {
+    "name": "Triceps",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   },
+   {
+    "name": "Glutes",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "arch",
+    "label": "Lower back arches",
+    "region": "back"
+   },
+   {
+    "id": "half",
+    "label": "Arm stops short",
+    "region": "elbows"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "i_raise"
+ },
+ {
   "id": "overhead-hold-with-load",
   "name": "Overhead Hold with Load",
   "muscles": [
@@ -15618,6 +15748,66 @@
    {
     "id": "lift",
     "label": "Forearms lift off the legs",
+    "region": "elbows"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "j_arms"
+ },
+ {
+  "id": "bench-supported-dumbbell-wrist-curl",
+  "name": "Bench-Supported Dumbbell Wrist Curl",
+  "muscles": [
+   {
+    "name": "Forearms",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Only half of the way",
+    "region": "wrists"
+   },
+   {
+    "id": "lift",
+    "label": "Forearm lifts off the pad",
+    "region": "elbows"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "j_arms"
+ },
+ {
+  "id": "bench-supported-dumbbell-reverse-wrist-curl",
+  "name": "Bench-Supported Dumbbell Reverse Wrist Curl",
+  "muscles": [
+   {
+    "name": "Forearms",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Only half of the way",
+    "region": "wrists"
+   },
+   {
+    "id": "lift",
+    "label": "Forearm lifts off the pad",
     "region": "elbows"
    },
    {

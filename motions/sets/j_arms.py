@@ -91,6 +91,12 @@ wrist('Barbell Wrist Curl', 'fa', 2, 'bar-empty', None); wrist('Dumbbell Wrist C
 wrist('Loaded Wrist Flexor Eccentric', 'fa', 2, 'dumbbell', 'LR', sec=5.0, times=SLOW); wrist('Loaded Wrist Extensor Eccentric', 'fa', 176, 'dumbbell', 'LR', keys=[dict(wr=42), dict(wr=-40)], sec=5.0, times=SLOW)
 wrist('Cable Wrist Curl', 'fa', 2, None, None, gear=lambda g: (bench_seat(g), (lambda p: (g.bar(), g.cable(p, lambda i: g.mid(i))))(g.tower(1.05, .20, back=1))))
 wrist('Controlled Forearm Pronation Supination', 'fa', 90, 'dumbbell', 'L', keys=[dict(twL=8), dict(twL=172)], sec=4.0, base={'uR': (.30, -1, .30), 'ebR': 50, 'twR': 150})
+# one arm at a time, standing tall: the forearm lies on a raised bench and the hand hangs over its edge
+def high_pad(g):
+    e, w = g.at('elbowL'), g.at('wristL'); c = e + (w - e) * .52; y = min(e[1], w[1]) - .040; z = c[2] + .10
+    g.slab([c[0], y - .030, c[2]], UP_, (.24, .22, .06)); g.beam([c[0], y - .09, c[2] - .06], [c[0], y - .09, z + .02], .05); g.beam([c[0], .05, z], [c[0], y - .07, z], .06); g.box([c[0], .025, z + .06], [.40, .05, .34])
+def supported(name, tw, keys): wrist(name, 'fa', tw, 'dumbbell-small', 'L', keys=keys, sec=4.0, times=(.04, .28, .34, .94), base={**SW, 'hip': (0, 0, 0), 'bend': 0, 'nod': 8, **REST, 'uL': (.12, -1, .50), 'elL': (0, 0, -1), 'ebL': 63, 'twL': tw}, gear=high_pad); ALL[-1]['spec']['base'].pop('tw'); ALL[-1]['spec']['modes']['root'] = 'bal'
+supported('Bench-Supported Dumbbell Wrist Curl', 2, [dict(wrL=-42), dict(wrL=44)]); supported('Bench-Supported Dumbbell Reverse Wrist Curl', 176, [dict(wrL=42), dict(wrL=-40)])
 def roll_(g):
     n = g.n - 1; g.rod(lambda i: g.grip('L', i) - X * .10, lambda i: g.grip('R', i) + X * .10, .017, WOOD); y = lambda i: .34 + .62 * (.5 - .5 * np.cos(2 * np.pi * i / n)); g.cable(lambda i: g.mid(i), lambda i: V(0, y(i) + .03, g.mid(i)[2]), .005); g.move(0, .24, .24, RUBBER, lambda i: V(-.03, y(i) - .10, g.mid(i)[2]), lambda i: V(.03, y(i) - .10, g.mid(i)[2]))
 W = [dict(wrL=26 * s, wrR=-26 * s) for s in (1, -1)] * 4
