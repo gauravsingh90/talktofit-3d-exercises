@@ -265,7 +265,7 @@ def shrugs(): return [M('roll', 'Shoulders roll forward', 'shoulders', 'side', a
 
 def curls(e, has):
     arm = e['spec']['modes'].get('arm', 'fk'); seated = e['spec']['modes'].get('root') in ('sit', 'fix')
-    if has('wrist-curl', 'wrist-ext', 'wrist-flex', 'pronation', 'roller'): return [half('Only half of the way', 'wrists', .45), M('lift', 'Forearm lifts off the pad' if has('bench-supported') else 'Forearms lift off the legs', 'elbows', 'side', add(1, 0, eb=24)) if not has('roller') else slouch(24), TEMPO]
+    if has('wrist-curl', 'wrist-ext', 'wrist-flex', 'pronation', 'roller'): return [half('Only half of the way', 'wrists', .45), M('lift', 'Forearm lifts off the pad' if has('bench-supported') else 'Forearms lift off the legs', 'elbows', 'side', add(1, 0, 'L' if has('bench-supported') else '', eb=24)) if not has('roller') else slouch(24), TEMPO]
     if has('kickback'): return [M('drop', 'Elbow drops', 'elbows', 'side', add(1, .2, u=(0, -1.5, 0))), M('swing', 'Body jerks up', 'back', 'side', add(1, 0, lean=-20)), half('Arm does not straighten', 'elbows', .5)]
     if has('isometric'): return [drift(start=1.), wrists(start=1.), slouch(20)]
     if has('overhead', 'single-arm-tricep-extension'): return [M('wide', 'Elbows flare out', 'elbows', 'front', add(1, .7, u=(.50, 0, 0), el=(.9, 0, 0))) if arm == 'fk' else M('wide', 'Elbows flare out', 'elbows', 'front', put(1, .8, el=(1, .2, .1))), arch(-20, .5, lean=6 if not seated else 13), half('Arms do not straighten', 'elbows', .5)]
